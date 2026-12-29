@@ -1,0 +1,3 @@
+Manifest-Version: 1.0
+TweakClass: me.aristhena.client.tweaker.OrbitTweaker
+Main-Class: net.minecraft.launchwrapper.Launch

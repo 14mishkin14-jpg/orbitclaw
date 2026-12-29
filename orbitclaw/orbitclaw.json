@@ -1,0 +1,11 @@
+{
+  "id": "orbitclaw",
+  "time": "2025-01-01T00:00:00+00:00",
+  "releaseTime": "2025-01-01T00:00:00+00:00",
+  "type": "release",
+  "inheritsFrom": "1.8.9",
+  "jar": "1.8.9",
+  "libraries": [],
+  "minecraftArguments": "--tweakClass me.aristhena.client.tweaker.OrbitTweaker",
+  "mainClass": "net.minecraft.launchwrapper.Launch"
+}

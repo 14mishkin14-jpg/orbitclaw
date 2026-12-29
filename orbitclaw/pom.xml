@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0
+         http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <groupId>me.aristhena</groupId>
+    <artifactId>orbitclaw</artifactId>
+    <version>1.0.0</version>
+    <packaging>jar</packaging>
+
+    <properties>
+        <maven.compiler.source>8</maven.compiler.source>
+        <maven.compiler.target>8</maven.compiler.target>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+        <mc.path>${env.APPDATA}\.minecraft</mc.path>
+    </properties>
+
+<dependencies>
+    <dependency>
+        <groupId>net.minecraft</groupId>
+        <artifactId>minecraft</artifactId>
+        <version>1.8.9</version>
+        <scope>system</scope>
+        <systemPath>C:/Users/User/AppData/Roaming/.minecraft/versions/1.8.9/1.8.9.jar</systemPath>
+    </dependency>
+
+    <dependency>
+        <groupId>net.minecraft</groupId>
+        <artifactId>launchwrapper</artifactId>
+        <version>1.12</version>
+        <scope>system</scope>
+        <systemPath>C:/Users/User/AppData/Roaming/.minecraft/libraries/net/minecraft/launchwrapper/1.12/launchwrapper-1.12.jar</systemPath>
+    </dependency>
+
+    <dependency>
+        <groupId>org.lwjgl.lwjgl</groupId>
+        <artifactId>lwjgl</artifactId>
+        <version>2.9.4</version>
+        <scope>system</scope>
+        <systemPath>C:/Users/User/AppData/Roaming/.minecraft/libraries/org/lwjgl/lwjgl/lwjgl/2.9.4-nightly-20150209/lwjgl-2.9.4-nightly-20150209.jar</systemPath>
+    </dependency>
+
+    <dependency>
+        <groupId>org.ow2.asm</groupId>
+        <artifactId>asm-all</artifactId>
+        <version>5.2</version>
+    </dependency>
+
+    <dependency>
+        <groupId>com.google.code.gson</groupId>
+        <artifactId>gson</artifactId>
+        <version>2.8.9</version>
+    </dependency>
+</dependencies>
+
+    <build>
+        <plugins>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-jar-plugin</artifactId>
+                <version>3.2.0</version>
+                <configuration>
+                    <archive>
+                        <manifest>
+                            <mainClass>net.minecraft.launchwrapper.Launch</mainClass>
+                        </manifest>
+                        <manifestEntries>
+                            <TweakClass>me.aristhena.tweaker.OrbitTweaker</TweakClass>
+                        </manifestEntries>
+                    </archive>
+                    <outputDirectory>${project.basedir}</outputDirectory>
+                    <finalName>orbitclaw</finalName>
+                </configuration>
+            </plugin>
+
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-shade-plugin</artifactId>
+                <version>3.2.4</version>
+                <executions>
+                    <execution>
+                        <phase>package</phase>
+                        <goals><goal>shade</goal></goals>
+                        <configuration>
+                            <filters>
+                                <filter>
+                                    <artifact>*:*</artifact>
+                                    <excludes>
+                                        <exclude>META-INF/*.SF</exclude>
+                                        <exclude>META-INF/*.DSA</exclude>
+                                        <exclude>META-INF/*.RSA</exclude>
+                                    </excludes>
+                                </filter>
+                            </filters>
+                        </configuration>
+                    </execution>
+                </executions>
+            </plugin>
+        </plugins>
+    </build>
+</project>
